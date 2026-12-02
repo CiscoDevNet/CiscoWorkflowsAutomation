@@ -40,6 +40,8 @@ PYTHONPATH="<repo-root>/Toolkit/cli/src" python3 -m workflow_review prepare-revi
 ## Severity guidance
 
 - `High`: correctness, hidden failure, security, or likely approval blocker
+- Deprecated workflows, atomics, references, activity types, and activity instances are always `High` and approval-blocking.
+- A deprecation finding does not end the review; complete all categories and include every finding in the same report.
 - `Medium`: meaningfully important but not a blocker
 - `Low`: cleanup, readability, consistency, and maintainability
 
@@ -99,6 +101,8 @@ Example summary shape:
 - Enumerate first.
 - Review parent workflow first.
 - Cover all embedded workflows.
+- Preserve mandatory deterministic deprecation findings.
+- Continue the complete review and report all findings together.
 - Lead with findings.
 - Include remediation suggestions in the first pass output.
 - Keep `WorkflowReviewChecklist.md` at the repository root canonical, with the packaged checklist as the fallback for installed environments.

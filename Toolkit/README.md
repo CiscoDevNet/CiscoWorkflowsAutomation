@@ -37,7 +37,7 @@ The canonical checklist itself lives at `WorkflowReviewChecklist.md` in the repo
 
 ## Layering
 
-- Layer 1: the CLI is the shared core for enumeration, checklist resolution, review preparation with remediation suggestions, and remediation planning.
+- Layer 1: the CLI is the shared core for enumeration, packaged deprecation evaluation, checklist resolution, review preparation with remediation suggestions, and remediation planning.
 - Layer 2: the public skills stay thin and delegate deterministic work to the CLI.
 
 ## Quick Start
@@ -61,6 +61,8 @@ cd Toolkit/cli
 PYTHONPATH=src python3 -m workflow_review inspect-workflow-export "/path/to/workflow.json"
 PYTHONPATH=src python3 -m workflow_review prepare-review "/path/to/workflow.json" --json
 ```
+
+The CLI carries its own public deprecation registry, so external reviewers receive the same mandatory deprecated-component check without access to another repository or service.
 
 The current public toolkit intentionally stops at the skill layer. The CLI remains the stable backend so the team can gather practical feedback before deciding whether another integration layer is worth adding on top.
 

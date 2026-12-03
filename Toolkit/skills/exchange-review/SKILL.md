@@ -30,13 +30,18 @@ description: Review exported Cisco workflow JSON against the canonical workflow 
    ```bash
    PYTHONPATH="<repo-root>/Toolkit/cli/src" python3 -m workflow_review prepare-review "/path/to/workflow.json" --json
    ```
-4. Present the enumeration list before deeper review.
-5. Review one workflow at a time across all 7 checklist categories.
-6. Lead with findings ordered by severity, then finish with the overall assessment, top improvements, and remediation suggestions.
+4. Preserve every entry in `deterministic_findings`; deprecation findings are high severity and approval-blocking.
+5. Continue the parent and embedded workflow review across all 7 checklist categories even when deterministic findings exist.
+6. Merge deterministic and judgment findings into one severity-ordered report.
+7. Present the enumeration list before deeper review.
+8. Review one workflow at a time across all 7 checklist categories.
+9. Lead with findings ordered by severity, then finish with the overall assessment, top improvements, and remediation suggestions.
 
 ## Review rules
 
 - Do not skip embedded subworkflows.
+- Deprecation evaluation is mandatory and cannot be narrowed by priority focus or severity threshold.
+- Any deprecated workflow, atomic, reference, activity type, or activity instance makes the export not approval-ready until replaced.
 - Prefer user-facing names over raw internal IDs.
 - Use `reference.md` for the local review sequence and severity guidance.
 - Keep the canonical review standard as the source of truth if there is any conflict.

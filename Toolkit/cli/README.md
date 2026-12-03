@@ -6,6 +6,7 @@ The CLI focuses on deterministic tasks that are useful across skill-based agents
 
 - inspect a workflow export and list its parent and embedded workflows
 - validate that an export can be parsed
+- detect packaged and inline deprecated workflows, atomics, and activities during every review preparation
 - resolve the canonical checklist path
 - prepare a structured review brief
 - prepare a structured remediation plan
@@ -55,6 +56,15 @@ When run from this repository, the CLI resolves `WorkflowReviewChecklist.md` at 
 ```bash
 PYTHONPATH=src python3 -m workflow_review prepare-review "/path/to/workflow.json" --json
 ```
+
+Every `prepare-review` run loads the packaged `deprecations.json` registry and evaluates the parent plus every embedded workflow. Deprecations are returned in `deterministic_findings` as high-severity approval blockers. They do not stop review preparation: consumers must retain them, complete all seven checklist categories, and report all findings together. There is no catalog dependency or deprecation opt-out.
+
+### Deprecation file responsibilities
+
+- `src/workflow_review/data/deprecations.json` is the maintained fixed list distributed to partners.
+- `src/workflow_review/registry.py` loads, validates, and indexes that packaged list.
+- `src/workflow_review/deprecations.py` evaluates exports against the list and detects inline deprecation markers; it does not populate the JSON file.
+- `src/workflow_review/review.py` runs the evaluator for every main review and combines its findings with the remaining review contract.
 
 ### Prepare a remediation plan
 
